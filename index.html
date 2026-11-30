@@ -171,7 +171,7 @@
 
       <nav class="tabs" aria-label="화면 선택">
         <button class="active" data-view="home">오늘</button>
-        <button data-view="manage">부모용 목록 관리</button>
+        <button data-view="manage">목록 관리</button>
       </nav>
     </header>
 
@@ -185,7 +185,7 @@
         </div>
         <div id="todayList"></div>
         <div id="completionMessage" class="reward hidden" style="margin-top:16px">
-          <span>🎉 오늘 준비 완료!</span>
+          <span>🎉 준비 완료!</span>
           <span id="todayStar"></span>
         </div>
       </div>
@@ -308,9 +308,6 @@
       document.getElementById("progress").textContent =
         `${completed} / ${state.items.length} 완료`;
 
-      document.getElementById("remaining").textContent =
-        `남은 준비 ${state.items.length - completed}개`;
-
       const list = document.getElementById("todayList");
       list.replaceChildren();
 
@@ -356,7 +353,7 @@
         .classList.toggle("hidden", !complete);
 
       document.getElementById("todayStar").textContent =
-        day.star ? "⭐ 오늘의 별 획득!" : "";
+        day.star ? "⭐ 별 획득!" : "";
     }
 
     function mondayOf(date) {
